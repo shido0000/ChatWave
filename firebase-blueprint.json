@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Trusted admin user registry entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "grantedBy": { "type": "string", "description": "UID of the admin who granted the role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "UserDirectory": {
+      "title": "UserDirectory",
+      "description": "Public non-PII contact discovery and online presence.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "about": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "searchable": { "type": "boolean" },
+        "online": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "about", "searchable", "online", "lastSeenAt", "updatedAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Owner-scoped user preferences, role, and blocked UIDs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "about": { "type": "string" },
+        "online": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "language": { "type": "string", "enum": ["en", "es"] },
+        "themeMode": { "type": "string", "enum": ["system", "light", "dark"] },
+        "blockedUids": { "type": "array" },
+        "fcmToken": { "type": "string" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "about", "online", "role", "language", "themeMode", "blockedUids", "lastSeenAt", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Strictly isolated PII such as email.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "updatedAt"]
+    },
+    "Entitlement": {
+      "title": "Entitlement",
+      "description": "PayPal subscription or lifetime entitlement record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "plan": { "type": "string", "enum": ["free", "pro", "lifetime"] },
+        "purchaseDate": { "type": "string", "format": "date-time" },
+        "paypalOrderId": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "plan", "purchaseDate", "paypalOrderId", "active", "createdAt", "updatedAt"]
+    },
+    "UserKeys": {
+      "title": "UserKeys",
+      "description": "Public E2EE X3DH identity, signed prekey, and one-time prekeys.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "identityDhPublic": { "type": "string" },
+        "identitySignPublic": { "type": "string" },
+        "signedPrekeyPublic": { "type": "string" },
+        "signedPrekeySignature": { "type": "string" },
+        "signedPrekeyId": { "type": "integer" },
+        "oneTimePrekeys": { "type": "array" },
+        "keyUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "identityDhPublic", "identitySignPublic", "signedPrekeyPublic", "signedPrekeySignature", "signedPrekeyId", "oneTimePrekeys", "keyUpdatedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "1:1 or group conversation with encrypted metadata.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["direct", "group"] },
+        "encryptedTitle": { "type": "string" },
+        "encryptedPhotoUrl": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "encryptedLastMessagePreview": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "memberUids": { "type": "array" },
+        "adminUids": { "type": "array" },
+        "securityCodeChanged": { "type": "boolean" }
+      },
+      "required": ["type", "encryptedTitle", "createdBy", "createdAt", "updatedAt", "memberUids", "adminUids", "securityCodeChanged"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "E2EE message ciphertext and minimal routing metadata.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "type": { "type": "string", "enum": ["text", "image", "video", "audio", "document"] },
+        "ciphertext": { "type": "string" },
+        "nonce": { "type": "string" },
+        "ratchetHeader": { "type": "string" },
+        "encryptedContentType": { "type": "string" },
+        "mediaCiphertextUrl": { "type": "string" },
+        "encryptedMediaKey": { "type": "string" },
+        "encryptedMediaIv": { "type": "string" },
+        "mime": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "replyToId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "editedAt": { "type": "string", "format": "date-time" },
+        "deletedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["sending", "sent", "delivered", "read", "failed"] }
+      },
+      "required": ["chatId", "senderId", "memberUids", "type", "ciphertext", "nonce", "ratchetHeader", "encryptedContentType", "createdAt", "updatedAt", "status"]
+    },
+    "SenderKeyDist": {
+      "title": "SenderKeyDist",
+      "description": "Encrypted group sender key distribution payload.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "ciphertext": { "type": "string" },
+        "nonce": { "type": "string" },
+        "ratchetHeader": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderUid", "recipientUid", "memberUids", "ciphertext", "nonce", "ratchetHeader", "updatedAt"]
+    },
+    "ReadReceipt": {
+      "title": "ReadReceipt",
+      "description": "Per-member message read timestamp.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string" },
+        "chatId": { "type": "string" },
+        "uid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "readAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "chatId", "uid", "memberUids", "readAt"]
+    },
+    "Reaction": {
+      "title": "Reaction",
+      "description": "E2EE message emoji reaction.",
+      "type": "object",
+      "properties": {
+        "messageId": { "type": "string" },
+        "chatId": { "type": "string" },
+        "uid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "encryptedEmoji": { "type": "string" },
+        "nonce": { "type": "string" },
+        "ratchetHeader": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["messageId", "chatId", "uid", "memberUids", "encryptedEmoji", "nonce", "ratchetHeader", "createdAt"]
+    },
+    "TypingStatus": {
+      "title": "TypingStatus",
+      "description": "Ephemeral typing indicator with timestamp.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "uid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "typing": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "uid", "memberUids", "typing", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Abuse/spam report metadata for admin moderation (no plaintext).",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "chatId": { "type": "string" },
+        "messageId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] }
+      },
+      "required": ["reporterUid", "targetUid", "chatId", "reason", "createdAt", "updatedAt", "status"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Admin role registry."
+    },
+    "/userDirectory/{userId}": {
+      "schema": { "$ref": "#/entities/UserDirectory" },
+      "description": "Public contact search and online status."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Owner profile settings and role."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII isolated to owner and admin."
+    },
+    "/users/{userId}/entitlements/{entitlementId}": {
+      "schema": { "$ref": "#/entities/Entitlement" },
+      "description": "User Pro/Lifetime entitlements."
+    },
+    "/userKeys/{userId}": {
+      "schema": { "$ref": "#/entities/UserKeys" },
+      "description": "Public E2EE key bundles."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Encrypted chat conversations."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Encrypted chat messages."
+    },
+    "/chats/{chatId}/senderKeys/{distributionId}": {
+      "schema": { "$ref": "#/entities/SenderKeyDist" },
+      "description": "Encrypted group sender key distributions."
+    },
+    "/chats/{chatId}/readReceipts/{receiptId}": {
+      "schema": { "$ref": "#/entities/ReadReceipt" },
+      "description": "Message read receipts."
+    },
+    "/chats/{chatId}/reactions/{reactionId}": {
+      "schema": { "$ref": "#/entities/Reaction" },
+      "description": "Encrypted message reactions."
+    },
+    "/chats/{chatId}/typing/{uid}": {
+      "schema": { "$ref": "#/entities/TypingStatus" },
+      "description": "Ephemeral typing indicators."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Moderation reports."
+    }
+  }
+}

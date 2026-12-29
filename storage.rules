@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Encrypted media blobs for chats: only chat members (checked against Firestore chat document)
+    match /encrypted_media/{chatId}/{senderId}/{fileName} {
+      allow read: if isSignedIn() &&
+                     request.auth.uid in firestore.get(/databases/(default)/documents/chats/$(chatId)).data.memberUids;
+      allow write: if isSignedIn() &&
+                      request.auth.uid == senderId &&
+                      request.resource.size > 0 &&
+                      request.resource.size <= 104857600 &&
+                      request.resource.contentType == 'application/octet-stream';
+    }
+
+    // User profile avatars (publicly readable to signed-in users, writable only by owner)
+    match /avatars/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() &&
+                      request.auth.uid == userId &&
+                      request.resource.size > 0 &&
+                      request.resource.size <= 5242880 &&
+                      request.resource.contentType.matches('image/.*');
+    }
+  }
+}

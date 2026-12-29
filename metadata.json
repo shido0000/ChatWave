@@ -1,0 +1,6 @@
+{
+  "name": "ChatWave",
+  "description": "End-to-end encrypted real-time messaging app with offline-first sync, media sharing, and multi-language support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

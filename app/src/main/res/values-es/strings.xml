@@ -1,0 +1,211 @@
+<resources>
+    <string name="app_name">ChatWave</string>
+
+    <!-- Navegación y Comunes -->
+    <string name="nav_chats">Chats</string>
+    <string name="nav_contacts">Contactos</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="action_back">Atrás</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_search">Buscar</string>
+    <string name="action_send">Enviar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_share">Compartir</string>
+    <string name="action_open">Abrir</string>
+    <string name="action_download">Guardar en descargas</string>
+    <string name="loading_label">Cargando…</string>
+    <string name="offline_banner">Modo sin conexión — cambios en cola para sincronizar</string>
+    <string name="firebase_unavailable_banner">Nube no disponible — usando almacenamiento cifrado local</string>
+    <string name="sync_status_synced">Sincronizado</string>
+    <string name="sync_status_pending">En cola (%1$d)</string>
+
+    <!-- Bienvenida y Autenticación -->
+    <string name="auth_title">ChatWave</string>
+    <string name="auth_subtitle">Mensajería privada en tiempo real protegida con cifrado de extremo a extremo.</string>
+    <string name="auth_e2ee_badge">X3DH + Double Ratchet E2EE</string>
+    <string name="auth_sign_in_google">Iniciar sesión con Google</string>
+    <string name="auth_signing_in">Iniciando sesión y generando claves E2EE…</string>
+    <string name="auth_error_generic">Error al iniciar sesión. Inténtalo de nuevo.</string>
+    <string name="auth_profile_setup_title">Completa tu perfil</string>
+    <string name="auth_display_name_label">Nombre visible</string>
+    <string name="auth_about_label">Estado</string>
+    <string name="auth_about_default">¡Hola! Estoy usando ChatWave.</string>
+    <string name="auth_continue">Continuar a ChatWave</string>
+    <string name="auth_language_label">Idioma</string>
+    <string name="auth_theme_label">Apariencia</string>
+
+    <!-- Lista de Chats -->
+    <string name="chats_title">ChatWave</string>
+    <string name="chats_search_hint">Buscar chats cifrados…</string>
+    <string name="chats_new_chat">Nuevo chat</string>
+    <string name="chats_empty_title">Aún no hay conversaciones</string>
+    <string name="chats_empty_subtitle">Inicia una conversación 1:1 o grupal protegida con cifrado de extremo a extremo.</string>
+    <string name="chats_empty_cta">Iniciar un chat</string>
+    <string name="chats_encrypted_preview">Mensaje cifrado</string>
+    <string name="chats_deleted_preview">Mensaje eliminado</string>
+    <string name="chats_typing_indicator">escribiendo…</string>
+    <string name="chats_unread_cd">%1$d mensajes no leídos</string>
+
+    <!-- Detalle del Chat -->
+    <string name="chat_e2ee_banner">Los mensajes y archivos están cifrados de extremo a extremo. Nadie fuera de este chat, ni ChatWave ni administradores, puede leerlos.</string>
+    <string name="chat_security_code_changed">El código de seguridad cambió. Toca para verificar el número de seguridad.</string>
+    <string name="chat_verified_badge">Verificado</string>
+    <string name="chat_unverified_badge">Sin verificar</string>
+    <string name="chat_online">En línea</string>
+    <string name="chat_last_seen">Últ. vez %1$s</string>
+    <string name="chat_group_members_count">%1$d miembros</string>
+    <string name="chat_call_placeholder_title">Llamadas de Voz y Video Cifradas</string>
+    <string name="chat_call_placeholder_body">Las llamadas WebRTC cifradas requieren infraestructura TURN/señalización. Usa notas de voz para audio cifrado al instante.</string>
+    <string name="chat_composer_hint">Mensaje cifrado…</string>
+    <string name="chat_attach_cd">Adjuntar archivo o medio</string>
+    <string name="chat_mic_cd">Grabar nota de voz</string>
+    <string name="chat_stop_mic_cd">Detener grabación</string>
+    <string name="chat_recording_label">Grabando nota de voz… %1$s</string>
+    <string name="chat_send_cd">Enviar mensaje</string>
+    <string name="chat_reply_to">Respondiendo a</string>
+    <string name="chat_edited_tag">editado</string>
+    <string name="chat_deleted_for_everyone">Este mensaje fue eliminado</string>
+    <string name="chat_load_older">Cargar mensajes anteriores</string>
+    <string name="chat_date_today">Hoy</string>
+    <string name="chat_date_yesterday">Ayer</string>
+    <string name="chat_attach_photo">Foto o Video</string>
+    <string name="chat_attach_document">Documento</string>
+    <string name="chat_attach_voice">Nota de Voz</string>
+    <string name="chat_menu_safety">Número de Seguridad y E2EE</string>
+    <string name="chat_menu_group_info">Info del Grupo</string>
+    <string name="chat_menu_report">Reportar Metadatos</string>
+    <string name="chat_menu_simulate_incoming">Simular Mensaje Entrante</string>
+    <string name="chat_msg_reply">Responder</string>
+    <string name="chat_msg_edit">Editar</string>
+    <string name="chat_msg_delete_me">Eliminar para mí</string>
+    <string name="chat_msg_delete_everyone">Eliminar para todos</string>
+    <string name="chat_msg_react">Reaccionar</string>
+    <string name="chat_msg_report">Reportar</string>
+    <string name="chat_upload_progress">Cifrando y subiendo… %1$d%%</string>
+    <string name="chat_status_sending">Enviando</string>
+    <string name="chat_status_sent">Enviado</string>
+    <string name="chat_status_delivered">Entregado</string>
+    <string name="chat_status_read">Leído</string>
+    <string name="chat_status_failed">Error — toca para reintentar</string>
+    <string name="chat_mic_permission_needed">Se requiere permiso de micrófono para grabar notas de voz cifradas.</string>
+    <string name="chat_media_image">Foto Cifrada</string>
+    <string name="chat_media_video">Video Cifrado</string>
+    <string name="chat_media_audio">Nota de Voz Cifrada</string>
+    <string name="chat_media_document">Documento Cifrado</string>
+
+    <!-- Contactos y Nuevo Chat / Grupo -->
+    <string name="contacts_title">Contactos</string>
+    <string name="contacts_search_hint">Buscar personas por nombre…</string>
+    <string name="contacts_empty_title">No se encontraron contactos</string>
+    <string name="contacts_empty_subtitle">Los usuarios de ChatWave aparecerán aquí cuando completen su registro.</string>
+    <string name="new_chat_title">Nueva Conversación</string>
+    <string name="new_group_toggle">Crear Chat Grupal</string>
+    <string name="new_group_name_label">Nombre del grupo</string>
+    <string name="new_group_create_cta">Crear Grupo Cifrado</string>
+    <string name="new_group_limit_reached">El plan gratuito permite hasta 3 grupos. Actualiza a Pro o usa acceso Admin para grupos ilimitados.</string>
+    <string name="group_info_title">Info del Grupo</string>
+    <string name="group_info_members">Miembros</string>
+    <string name="group_info_add_member">Agregar Miembro</string>
+    <string name="group_info_make_admin">Hacer Admin</string>
+    <string name="group_info_remove_member">Quitar</string>
+    <string name="group_info_admin_badge">Admin del Grupo</string>
+
+    <!-- Visor de Medios -->
+    <string name="media_viewer_title">Multimedia Cifrada</string>
+    <string name="media_viewer_decrypting">Descifrando archivo localmente…</string>
+    <string name="media_viewer_error">No se pudo descifrar o abrir el archivo.</string>
+    <string name="media_viewer_saved">Copia descifrada guardada en %1$s</string>
+    <string name="media_viewer_play">Reproducir</string>
+    <string name="media_viewer_pause">Pausar</string>
+
+    <!-- Seguridad / Número de Seguridad -->
+    <string name="security_title">Cifrado y Número de Seguridad</string>
+    <string name="security_subtitle">Verifica este número de seguridad de 60 dígitos con %1$s para confirmar que tu chat está protegido.</string>
+    <string name="security_verified_state">Número de seguridad verificado</string>
+    <string name="security_unverified_state">Aún sin verificar</string>
+    <string name="security_changed_warning">Aviso: La clave de identidad de %1$s cambió. Verifica el nuevo número antes de confiar en nuevos mensajes.</string>
+    <string name="security_mark_verified">Marcar como Verificado</string>
+    <string name="security_reset_verification">Quitar Verificación</string>
+    <string name="security_qr_caption">Escanear o comparar huella QR</string>
+    <string name="security_protocol_note">Protocolo: X3DH + Double Ratchet (X25519, Ed25519, HKDF-SHA256, AES-256-GCM). Claves privadas permanecen en Android Keystore.</string>
+
+    <!-- Ajustes, Perfil y Pagos -->
+    <string name="settings_title">Perfil y Ajustes</string>
+    <string name="settings_profile_section">Perfil</string>
+    <string name="settings_appearance_section">Apariencia e Idioma</string>
+    <string name="settings_theme_label">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="settings_language_label">Idioma de la App</string>
+    <string name="lang_english">English</string>
+    <string name="lang_spanish">Español</string>
+    <string name="settings_notifications_section">Notificaciones</string>
+    <string name="settings_notifications_enabled">Notificaciones de mensajes</string>
+    <string name="settings_notifications_privacy">Mostrar solo nombre del remitente (nunca el texto)</string>
+    <string name="settings_backup_section">Almacenamiento y Respaldo Cifrado</string>
+    <string name="settings_export_metadata">Exportar Metadatos de Chats (JSON)</string>
+    <string name="settings_import_metadata">Importar Metadatos de Chats (JSON)</string>
+    <string name="settings_export_keys">Exportar Respaldo Cifrado de Claves</string>
+    <string name="settings_import_keys">Restaurar Respaldo Cifrado de Claves</string>
+    <string name="settings_backup_passphrase_hint">Frase de contraseña</string>
+    <string name="settings_backup_success">Respaldo completado correctamente.</string>
+    <string name="settings_backup_error">Error en respaldo: %1$s</string>
+    <string name="settings_premium_section">ChatWave Pro y PayPal</string>
+    <string name="settings_plan_free">Plan Gratuito</string>
+    <string name="settings_plan_pro">Plan Pro Activo</string>
+    <string name="settings_plan_lifetime">Plan Vitalicio Activo</string>
+    <string name="settings_plan_admin">Acceso Ilimitado Admin</string>
+    <string name="settings_upgrade_pro">Mejorar a Pro (%1$s/mes)</string>
+    <string name="settings_upgrade_lifetime">Obtener Vitalicio (%1$s único)</string>
+    <string name="settings_restore_purchases">Restaurar Compras</string>
+    <string name="settings_paypal_mode_sim">Sandbox Simulado de PayPal (Client ID sin configurar)</string>
+    <string name="settings_paypal_mode_live">PayPal Checkout Listo</string>
+    <string name="settings_admin_section">Administración</string>
+    <string name="settings_admin_open">Abrir Consola de Admin</string>
+    <string name="settings_sign_out">Cerrar Sesión</string>
+
+    <!-- Pago PayPal -->
+    <string name="paypal_checkout_title">Pago con PayPal</string>
+    <string name="paypal_checkout_pro_desc">Desbloquea envíos hasta 100 MB, grupos ilimitados, herramientas de respaldo y acentos de chat.</string>
+    <string name="paypal_checkout_lifetime_desc">Compra única para desbloquear todas las funciones Pro permanentemente.</string>
+    <string name="paypal_pay_now">Pagar con PayPal</string>
+    <string name="paypal_simulate_success">Completar Pago Sandbox</string>
+    <string name="paypal_restore_success">¡Suscripción restaurada desde la nube!</string>
+    <string name="paypal_restore_none">No se encontraron compras activas de PayPal para esta cuenta.</string>
+
+    <!-- Consola de Administración -->
+    <string name="admin_pin_title">Verificación de Admin</string>
+    <string name="admin_pin_hint">Ingresa el PIN de Admin</string>
+    <string name="admin_pin_unlock">Desbloquear Consola</string>
+    <string name="admin_pin_invalid">PIN de Admin incorrecto</string>
+    <string name="admin_title">Consola de Admin</string>
+    <string name="admin_e2ee_notice">Límite E2EE Activo: Los privilegios de admin desbloquean funciones premium y moderación de metadatos, pero NO pueden descifrar mensajes ni multimedia.</string>
+    <string name="admin_tab_overview">Resumen</string>
+    <string name="admin_tab_users">Usuarios</string>
+    <string name="admin_tab_chats">Chats</string>
+    <string name="admin_tab_reports">Reportes</string>
+    <string name="admin_tab_logs">Registros</string>
+    <string name="admin_change_pin">Cambiar PIN de Admin</string>
+    <string name="admin_new_pin_hint">Nuevo PIN (mín. 4 dígitos)</string>
+    <string name="admin_simulate_incoming">Simular Mensaje E2EE Entrante</string>
+    <string name="admin_moderate_delete">Moderar (Borrado Lógico)</string>
+    <string name="admin_create_user">Agregar Usuario Gestionado</string>
+    <string name="admin_resolve_report">Marcar Resuelto</string>
+
+    <!-- Notificaciones -->
+    <string name="notif_channel_name">Mensajes Cifrados</string>
+    <string name="notif_channel_desc">Alertas de mensajes entrantes sin revelar contenido descifrado</string>
+    <string name="notif_generic_title">Nuevo mensaje cifrado</string>
+    <string name="notif_sender_title">Nuevo mensaje de %1$s</string>
+    <string name="notif_generic_body">Toca para descifrar y leer en ChatWave</string>
+    <string name="admin_role_user">Usuario</string>
+    <string name="admin_role_admin">Admin</string>
+    <string name="admin_sim_default_text">Prueba E2EE desde la consola de Admin</string>
+</resources>
